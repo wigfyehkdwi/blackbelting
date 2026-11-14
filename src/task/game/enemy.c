@@ -48,7 +48,7 @@ static int handle_spawn(game_task *self) {
 	if (adapter == NULL) return -1;
 	adapter->mortality = calloc(sizeof(mortal_state), 1);
 	if (adapter->mortality == NULL) return -1;
-	adapter->mortality->health = 20;
+	adapter->mortality->max_health = adapter->mortality->health = 20.0;
 	self->adapter = adapter;
 
 	return 0;

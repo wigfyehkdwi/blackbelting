@@ -14,6 +14,7 @@ typedef struct {
 static int handle_spawn(game_task *self);
 static void handle_tick(game_task *self);
 static void handle_event(game_task *self);
+static void handle_free(game_task *self);
 static void handle_key(player_data *data, key_mappings *keys, Uint32 key, bool state);
 
 game_task *player(float x, float y) {
@@ -23,6 +24,7 @@ game_task *player(float x, float y) {
 	self->on_spawn = handle_spawn;
 	self->on_tick = handle_tick;
 	self->on_event = handle_event;
+	self->free = handle_free;
 	self->data = calloc(sizeof(player_data), 1);
 	if (self->data == NULL) return NULL;
 
@@ -30,7 +32,7 @@ game_task *player(float x, float y) {
 	if (adapter == NULL) return NULL;
 	adapter->mortality = calloc(sizeof(mortal_state), 1);
 	if (adapter->mortality == NULL) return NULL;
-	adapter->mortality->health = 40;
+	adapter->mortality->max_health = adapter->mortality->health = 40.0;
 	self->adapter = adapter;
 
 	self->sprite = new_game_sprite();
@@ -90,4 +92,9 @@ static void handle_key(player_data *data, key_mappings *keys, Uint32 key, bool s
 	else if (key == keys->down) data->down = state;
 	else if (key == keys->left) data->left = state;
 	else if (key == keys->right) data->right = state;
+}
+
+static void handle_free(game_task *self) {
+	game_services *svc = self->game->manager->data;
+	svc->player = NULL;
 }

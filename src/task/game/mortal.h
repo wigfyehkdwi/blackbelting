@@ -5,8 +5,8 @@
 #define DAMAGE_DURATION 500
 
 typedef struct {
-  int health;
-  int max_health;
+  float health;
+  float max_health;
   int damage_tick;
   bool dead;
 } mortal_state;
