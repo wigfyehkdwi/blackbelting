@@ -1,4 +1,4 @@
-#include "game_mgr.h"
+#include "bullet.h"
 #include <SDL3_image/SDL_image.h>
 
 static void handle_tick(game_task *self);
@@ -21,10 +21,8 @@ static void handle_tick(game_task *self) {
 	
 	bool vertical = state->dy > state->dx;
 	SDL_FRect rect = {state->x, state->y, vertical ? 2 : 8, vertical ? 8 : 2};
-	SDL_SetRenderDrawColor(task->game->renderer, 0, 0, 0, 255);
-	SDL_RenderFillRect(task->game->renderer, &rect);
-
-	
+	SDL_SetRenderDrawColor(self->game->renderer, 0, 0, 0, 255);
+	SDL_RenderFillRect(self->game->renderer, &rect);
 
 	state->x += state->dx;
 	state->y += state->dy;

@@ -61,6 +61,8 @@ static void handle_tick(game_task *self) {
 	enemy_data *state = self->data;
 	game_task *mgr = self->game->manager;
 	game_services *svc = mgr->data;
+	if (svc->player == NULL) return;
+
 	if (state->phase == IDLE && svc->dialogue == NULL && game_is_touching_sprite(self, svc->player->sprite)) {
 		game_spawn(self, dialogue(diag_text, 1));
 		state->phase++;
