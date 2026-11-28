@@ -91,4 +91,9 @@ inline void game_tform(game_task *task, float x, float y, float scale_x, float s
 inline void game_set_pixelart(game_task *task) {
 	SDL_SetTextureScaleMode(task->sprite->texture, SDL_SCALEMODE_PIXELART);
 }
+
+inline void game_hitbox_from_sprite(game_task *task) {
+	task->hitbox_count = 1;
+	task->hitboxes = &task->sprite->rect;
+}
 #endif

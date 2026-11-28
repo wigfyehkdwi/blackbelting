@@ -1,3 +1,5 @@
+#ifndef BULLET_H
+#define BULLET_H
 #include "../../core/game.h"
 
 typedef struct {
@@ -8,3 +10,4 @@ typedef struct {
 } bullet_state;
 
 game_task *bullet(float x, float y);
+#endif

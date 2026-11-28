@@ -1,3 +1,5 @@
+#ifndef WEAPON_H
+#define WEAPON_H
 #include "../../core/game.h"
 
 #define WEAPON_MAGIC 0x7765706e
@@ -27,3 +29,4 @@ void weapon_attack(game_task *self, game_task *target);
 
 extern weapon_type weapon_sword;
 extern weapon_type weapon_gun;
+#endif

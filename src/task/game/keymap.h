@@ -1,3 +1,5 @@
+#ifndef KEYMAP_H
+#define KEYMAP_H
 #include "../../core/game.h"
 int keymap(game_task *self);
 
@@ -16,3 +18,4 @@ typedef struct {
 	/* misc */
 	Uint32 pause;
 } key_mappings;
+#endif
