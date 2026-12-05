@@ -13,6 +13,9 @@ typedef struct game_sprite {
 	SDL_FlipMode flip;
 	SDL_Texture *texture;
 	bool ui;
+
+	int hitbox_count;
+	SDL_FRect *hitboxes;
 } game_sprite;
 
 typedef struct game_camera {
@@ -34,9 +37,6 @@ typedef struct game_task {
 	game_sprite *sprite;
 	void *data;
 	void *adapter;
-
-	int hitbox_count;
-	SDL_FRect *hitboxes;
 
 	/* Intrusive linked list */
 	struct game_task *prev;
@@ -93,7 +93,7 @@ inline void game_set_pixelart(game_task *task) {
 }
 
 inline void game_hitbox_from_sprite(game_task *task) {
-	task->hitbox_count = 1;
-	task->hitboxes = &task->sprite->rect;
+	task->sprite->hitbox_count = 1;
+	task->sprite->hitboxes = &task->sprite->rect;
 }
 #endif

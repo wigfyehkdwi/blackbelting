@@ -218,17 +218,24 @@ bool game_is_touching_sprite(game_task *task, game_sprite *target) {
 	return SDL_HasRectIntersectionFloat(&sprite->rect, &tr);
 }
 
-#if 0
-bool game_is_touching_task(game_task *task, game_task *target) {
+bool game_is_hit(game_task *task) {
 	game_sprite *sprite = task->sprite;
-	SDL_FRect *rect;
-	for (int i = 0; i < target->hitbox_count; i++) {
-		rect = &target->hitboxes[i];
-		if (game_is_touching_rect(sprite, rect->x + sprite->rect.x, rect->y + sprite->rect.y, rect->w - 1, rect->h - 1)) return true;
+	for (game_task *task = game->tasks.next; task != &game->tasks; task = task->next) {
+		game_sprite *sprite = task->sprite;
+		if (sprite == NULL || !sprite->hitbox_count) continue;
+
+		float x = sprite->rect.x;
+		float y = sprite->rect.y;
+		/* TODO: UI check (maybe) */
+
+		for (int i = 0; i < sprite->hitbox_count; i++) {
+			SDL_FRect *hitbox = sprite->hitboxes[i];
+			SDL_FRect rect = {hitbox->x + x, hitbox->y + y, hitbox->w, hitbox->x};
+			if (SDL_HasRectIntersectionFloat(&sprite->rect, &rect)) return true;
+		}
 	}
 	return false;
 }
-#endif
 
 void game_scale(game_task *task, float scale_x, float scale_y) {
 	if (task->game == NULL) { /* Staged sprites */
