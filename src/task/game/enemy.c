@@ -3,7 +3,7 @@
 #include "dialogue.h"
 #include "weapon.h"
 #include "adapter.h"
-#include "follow.h"
+#include "movement.h"
 #include <SDL3_image/SDL_image.h>
 
 enum enemy_phase {

@@ -2,13 +2,6 @@
 #include "game_mgr.h"
 #include <SDL3_image/SDL_image.h>
 
-typedef struct {
-	bool key_down;
-	int len;
-	int idx;
-	char **text;
-} dialogue_state;
-
 static int handle_spawn(game_task *self);
 static void handle_tick(game_task *self);
 static void handle_event(game_task *self);
@@ -22,6 +15,7 @@ game_task *dialogue(char **diag_text, int diag_len) {
 	self->on_event = handle_event;
 
 	dialogue_state *state = calloc(sizeof(dialogue_state), 1);
+	if (state == NULL) return NULL;
 	state->key_down = false; /* HACK: guess the initial value */
 	state->len = diag_len;
 	state->text = diag_text;
@@ -47,6 +41,12 @@ static void handle_tick(game_task *self) {
 	SDL_FRect rect = {0, win_h - 100, win_w, 100};
 	SDL_SetRenderDrawColor(self->game->renderer, 0, 0, 17, 255);
 	SDL_RenderFillRect(self->game->renderer, &rect);
+
+	game_sprite *sprite = self->parent->sprite;
+	if (sprite != NULL && sprite->texture != NULL) {
+		SDL_FRect srect = {win_w - 20, win_h - 50, 16, 16};
+		SDL_RenderTexture(self->game->renderer, sprite->texture, NULL, &srect);
+	}
 
 	SDL_SetRenderDrawColor(self->game->renderer, 255, 255, 255, 255);
 	SDL_RenderDebugText(self->game->renderer, 20, 480 - 100 + 20, text);

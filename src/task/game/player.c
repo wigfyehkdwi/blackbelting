@@ -2,6 +2,7 @@
 #include "game_mgr.h"
 #include "weapon.h"
 #include "adapter.h"
+#include "movement.h"
 
 typedef struct {
 	/* key states */
@@ -66,10 +67,7 @@ static void handle_tick(game_task *self) {
 	mortal_tick(self, adapter->mortality);
 
 	/* movement (very basic for now) */
-	if (data->up) self->sprite->rect.y -= self->game->delta*0.63;
-	if (data->down) self->sprite->rect.y += self->game->delta*0.63;
-	if (data->left) self->sprite->rect.x -= self->game->delta*0.63;
-	if (data->right) self->sprite->rect.x += self->game->delta*0.63;
+	movement_tick(self, 0.63, data->up, data->down, data->left, data->right);
 
 	/* move the camera */
 	int win_w = 0;

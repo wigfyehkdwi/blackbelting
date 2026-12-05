@@ -7,6 +7,12 @@
 
 static int handle_spawn(game_task *self);
 
+static char *sign_text[] = {
+	"Welcome to Ninja Adventure!",
+	"Use the arrow keys to move, and space to shoot.",
+	"Have fun!"
+};
+
 game_task *new_level_1() {
 	game_task *self = new_game_task();
 	if (self == NULL) return NULL;
@@ -19,9 +25,9 @@ static int handle_spawn(game_task *self) {
 	/* updating the current level is now carried out by game_mgr.c */
 	if (game_spawn(self, tiled_img(0, 0, "res/game/sky.png"))) return -1;
 	if (game_spawn(self, literal_img(0, 0, 1, 1,"res/levels/level_1.png"))) return -1;
-	if (game_spawn(self, player(0, 0))) return -1;
-	if (game_spawn(self, enemy(10, 0))) return -1;
-	if (game_spawn(self, sign(6, 9))) return -1;
+	if (game_spawn(self, player(16, 16))) return -1;
+	if (game_spawn(self, enemy(32, 0))) return -1;
+	if (game_spawn(self, sign(6, 9, sign_text, 3))) return -1;
 	return 0;
 }
 

@@ -7,5 +7,5 @@ typedef struct {
 	float dy;
 } bullet_state;
 
-game_task *bullet(float x, float y);
+game_task *bullet(float x, float y, float dx, float dy);
 #endif

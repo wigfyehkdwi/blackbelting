@@ -27,9 +27,10 @@ static void handle_tick(game_task *self) {
 	SDL_FRect *rect = &self->sprite->rect;
 	
 	bool vertical = state->dy > state->dx;
-	SDL_FRect rect = {rect->x, rect->y, vertical ? 2 : 8, vertical ? 8 : 2};
+	rect->w = vertical ? 2 : 8;
+	rect->h = vertical ? 8 : 2;
 	SDL_SetRenderDrawColor(self->game->renderer, 0, 0, 0, 255);
-	SDL_RenderFillRect(self->game->renderer, &rect);
+	SDL_RenderFillRect(self->game->renderer, rect);
 
 	rect->x += state->dx;
 	rect->y += state->dy;
