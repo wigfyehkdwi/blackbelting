@@ -219,18 +219,19 @@ bool game_is_touching_sprite(game_task *task, game_sprite *target) {
 }
 
 bool game_is_hit(game_task *task) {
+	game_state *game = task->game;
 	game_sprite *sprite = task->sprite;
 	for (game_task *task = game->tasks.next; task != &game->tasks; task = task->next) {
-		game_sprite *sprite = task->sprite;
-		if (sprite == NULL || !sprite->hitbox_count) continue;
+		game_sprite *sprite2 = task->sprite;
+		if (sprite2 == NULL || !sprite2->hitbox_count) continue;
 
-		float x = sprite->rect.x;
-		float y = sprite->rect.y;
+		float x = sprite2->rect.x;
+		float y = sprite2->rect.y;
 		/* TODO: UI check (maybe) */
 
-		for (int i = 0; i < sprite->hitbox_count; i++) {
-			SDL_FRect *hitbox = sprite->hitboxes[i];
-			SDL_FRect rect = {hitbox->x + x, hitbox->y + y, hitbox->w, hitbox->x};
+		for (int i = 0; i < sprite2->hitbox_count; i++) {
+			SDL_FRect *hitbox = &sprite2->hitboxes[i];
+			SDL_FRect rect = {hitbox->x + x, hitbox->y + y, hitbox->w, hitbox->h};
 			if (SDL_HasRectIntersectionFloat(&sprite->rect, &rect)) return true;
 		}
 	}

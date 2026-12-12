@@ -76,6 +76,7 @@ int game_load_sprite(game_task *task, char *filepath);
 int game_draw(game_task *task);
 int game_is_clicked(game_task *task);
 bool game_is_touching_sprite(game_task *task, game_sprite *target);
+bool game_is_hit(game_task *self);
 void game_scale(game_task *task, float scale_x, float scale_y);
 
 inline void game_move(game_task *task, float x, float y) {
