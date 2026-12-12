@@ -17,11 +17,8 @@ void movement_tick(game_task *self, float speed, bool up, bool down, bool left, 
 	if (left) increment_axis(self, &self->sprite->rect.x, -speed);
 	if (right) increment_axis(self, &self->sprite->rect.x, speed);
 
-	if (self->adapter != NULL) {
-		game_adapter *adapter = self->adapter;
-		if (adapter->weapon != NULL && left != right) {
-			adapter->weapon->sprite->flip = left ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE;
-		}
+	if (left != right) {
+		self->sprite->flip = left ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE;
 	}
 }
 

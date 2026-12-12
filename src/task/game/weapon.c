@@ -63,7 +63,7 @@ static int handle_spawn(game_task *self) {
 
 static float get_x_offset(game_task *self) {
 	float owner_w = self->parent->sprite->rect.w;
-	if (self->sprite->flip == SDL_FLIP_HORIZONTAL) return -owner_w + 16;
+	if (self->sprite->flip == SDL_FLIP_HORIZONTAL) return -owner_w + 4;
 	return owner_w - 4;
 }
 
@@ -74,6 +74,7 @@ static void handle_tick(game_task *self) {
 	game_sprite *owner_spr = self->parent->sprite;
 	self->sprite->rect.x = owner_spr->rect.x + get_x_offset(self);
 	self->sprite->rect.y = owner_spr->rect.y + 3;
+	self->sprite->flip = owner_spr->flip;
 //printf("owner_spr->x = %f, old_x = %f, self->sprite->rect.x = %f")
 	game_draw(self);
 }
