@@ -5,7 +5,6 @@
 #include <SDL3_image/SDL_image.h>
 
 static int handle_spawn(game_task *self);
-static float get_x_offset(game_task *self);
 static void handle_tick(game_task *self);
 static void do_attack(game_task *self);
 static void handle_event(game_task *self);
@@ -61,7 +60,7 @@ static int handle_spawn(game_task *self) {
 	return 0;
 }
 
-static float get_x_offset(game_task *self) {
+inline float get_x_offset(game_task *self) {
 	float owner_w = self->parent->sprite->rect.w;
 	if (self->sprite->flip == SDL_FLIP_HORIZONTAL) return -owner_w + 4;
 	return owner_w - 4;
